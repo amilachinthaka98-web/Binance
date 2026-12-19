@@ -18,7 +18,7 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--warn)}
 label.chk{display:flex;gap:6px;align-items:center;color:var(--mut)}
 .sum{display:flex;flex-wrap:wrap;gap:16px;padding:0 16px 8px;color:var(--mut)}.sum b{color:var(--tx)}
 .wrap{overflow-x:auto;padding:0 16px 16px}
-table{width:100%;border-collapse:collapse;min-width:1350px}
+table{width:100%;border-collapse:collapse;min-width:1500px}
 th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
 th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--bg)}
@@ -35,6 +35,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel)}
 #chartBox h2{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
 canvas{width:100%;display:block}
 .legend{color:var(--mut);font-size:12px;margin-top:6px}
+.pt{min-width:0;width:auto;margin-top:10px}.pt td{padding:5px 18px 5px 0;text-align:left;border:0}.plan{margin-top:8px;color:var(--mut);font-size:12px;line-height:1.7}
 .note{padding:0 16px 24px;color:var(--mut);font-size:12px;line-height:1.7}
 </style>
 </head>
@@ -47,13 +48,13 @@ canvas{width:100%;display:block}
   <select id="tf" aria-label="කාල රාමුව"><option value="15m">15 මිනිත්තු</option><option value="1h" selected>පැය 1</option><option value="4h">පැය 4</option><option value="1d">දවස 1</option></select>
   <select id="cnt" aria-label="ගණන"><option value="20">ටොප් 20</option><option value="30" selected>ටොප් 30</option><option value="50">ටොප් 50</option></select>
   <select id="flt" aria-label="පෙරහන">
-    <option value="all">සියල්ල</option><option value="mtf">4h + 1d Cross සිග්නල් පමණක්</option><option value="up">UP (මිලදී ගැනීම)</option><option value="dn">DOWN (විකිණීම)</option>
+    <option value="all">සියල්ල</option><option value="mtf">4h + 1d Cross සිග්නල් පමණක්</option><option value="trade">Trade Setup ඇති ඒවා පමණක්</option><option value="up">UP (මිලදී ගැනීම)</option><option value="dn">DOWN (විකිණීම)</option>
     <option value="strong">ශක්තිමත් සිග්නල් පමණක්</option><option value="cross">අලුත් EMA Cross</option>
   </select>
   <select id="srt" aria-label="පිළිවෙල"><option value="vol">පරිමාව අනුව</option><option value="score">ලකුණු අනුව (ඉහළම)</option><option value="low">ලකුණු අනුව (පහළම)</option></select>
   <select id="lb" aria-label="Cross කාලය"><option value="3">Cross: කැන්ඩල් 3</option><option value="5">Cross: කැන්ඩල් 5</option><option value="10" selected>Cross: කැන්ඩල් 10</option></select>
   <input id="q" placeholder="සොයන්න (BTC)" aria-label="සෙවුම" size="12">
-  <label class="chk"><input type="checkbox" id="snd" checked> ශබ්ද Alert</label>
+  <input id="acc" type="number" value="1000" min="0" style="width:90px" aria-label="ගිණුම (USDT)" title="ගිණුම් ප්‍රමාණය (USDT)"><input id="rsk" type="number" value="1" step="0.1" min="0.1" style="width:64px" aria-label="අවදානම %" title="එක් Trade එකකට අවදානම %"><label class="chk"><input type="checkbox" id="snd" checked> ශබ්ද Alert</label>
   <label class="chk"><input type="checkbox" id="ntf"> Notification</label>
   <button id="rf">නැවත ගණනය</button>
 </div>
@@ -62,20 +63,20 @@ canvas{width:100%;display:block}
   <span>ශක්තිමත්: <b id="nSt">0</b></span><span>අලුත් Cross: <b id="nCr">0</b></span><span>4h+1d සිග්නල්: <b id="nMt">0</b></span>
 </div>
 <div class="wrap"><table>
-  <thead><tr><th>#</th><th>කොයින්</th><th>මිල (USDT)</th><th>24h %</th><th>පරිමාව</th><th>RSI</th><th>MACD Hist</th><th>E · R · M · P</th><th>ලකුණු</th><th>සිග්නල්</th><th>4h EMA</th><th>1d EMA</th><th>4h + 1d සිග්නල්</th></tr></thead>
+  <thead><tr><th>#</th><th>කොයින්</th><th>මිල (USDT)</th><th>24h %</th><th>පරිමාව</th><th>RSI</th><th>MACD Hist</th><th>E·R·M·P·F·V</th><th>ලකුණු</th><th>සිග්නල්</th><th>4h EMA</th><th>1d EMA</th><th>4h + 1d සිග්නල්</th><th>Trade</th></tr></thead>
   <tbody id="body"></tbody>
 </table></div>
 <div id="chartBox">
   <h2><span id="cTitle"></span><button id="cClose">වසන්න</button></h2>
   <canvas id="cv" height="260"></canvas>
   <canvas id="cv2" height="80"></canvas>
-  <div class="legend"><span style="color:#e6eef3">● මිල</span> &nbsp; <span style="color:#f2b84b">● EMA 50</span> &nbsp; <span style="color:#6cb6ff">● EMA 200</span> &nbsp; පහළ: RSI (රේඛා 30 / 70)</div>
+  <div class="legend"><span style="color:#e6eef3">● මිල</span> &nbsp; <span style="color:#f2b84b">● EMA 50</span> &nbsp; <span style="color:#6cb6ff">● EMA 200</span> &nbsp; පහළ: RSI (රේඛා 30 / 70)</div><div id="plan"></div>
 </div>
 <div class="note">
-  <b>4h + 1d සිග්නල්:</b> 4h සහ 1d යන චාර්ට් දෙකේම EMA 50 / EMA 200 එකම දිශාවට (දෙකම Golden Cross හෝ දෙකම Death Cross) තෝරාගත් කැන්ඩල් ගණන තුළ (පෙරනිමි 10) Cross වුණොත් පමණක් ප්‍රධාන සිග්නල් එක (UP/DOWN) දෙනවා, Alert එකත් එවිට පමණයි. සම්පූර්ණ වූ කැන්ඩල් පමණක් ගණන් ගනී.<br><b>ලකුණු ක්‍රමය (-6 සිට +6):</b>
+  <b>4h + 1d සිග්නල්:</b> 4h සහ 1d යන චාර්ට් දෙකේම EMA 50 / EMA 200 එකම දිශාවට (දෙකම Golden Cross හෝ දෙකම Death Cross) තෝරාගත් කැන්ඩල් ගණන තුළ (පෙරනිමි 10) Cross වුණොත් පමණක් ප්‍රධාන සිග්නල් එක (UP/DOWN) දෙනවා, Alert එකත් එවිට පමණයි. සම්පූර්ණ වූ කැන්ඩල් පමණක් ගණන් ගනී.<br><b>ලකුණු ක්‍රමය (-8 සිට +8):</b> F = Fibonacci Golden Pocket (50%–61.8%) ඇතුළත ඉහළ swing එකක නම් +1, පහළ swing එකක නම් -1 &nbsp;|&nbsp; V = Volume සාමාන්‍යයට වඩා 1.5x වැඩි නම් කැන්ඩල් දිශාවට ±1 &nbsp;|&nbsp;
   E = EMA 50 vs 200 (±2, අලුත් Cross නම් අමතර ±1) &nbsp;|&nbsp; R = RSI (50 ට වැඩි +1, අඩු -1; 70+ අධික මිලදී ගැනීම -1, 30- අධික විකිණීම +1) &nbsp;|&nbsp; M = MACD (රේඛාව සිග්නල් එකට උඩ +1, යට -1; Histogram වැඩිවෙමින් තිබේ නම් අමතර +1, අඩුවෙමින් -1 නොවේ, සරලව ±1 පමණි) &nbsp;|&nbsp; P = මිල EMA 50 ට උඩ +1 / යට -1.<br>
-  <b>සිග්නල්:</b> +4 හෝ ඊට වැඩි = ශක්තිමත් UP, +2/+3 = UP, -1 සිට +1 = මධ්‍යස්ථ, -2/-3 = DOWN, -4 හෝ අඩු = ශක්තිමත් DOWN. ඉන්ඩිකේටර් කිහිපයක් එකඟ වන විට සිග්නල් විශ්වාසදායක වේ.<br>
-  පේළියක් ක්ලික් කළොත් chart එක පෙනේ. මෙය අධ්‍යාපනික මෙවලමක් පමණි; ආයෝජන උපදෙසක් නොවේ. සිග්නල් වැරදිය හැක, Stop-loss භාවිතා කරන්න.
+  <b>සිග්නල්:</b> +5 හෝ ඊට වැඩි = ශක්තිමත් UP, +3/+4 = UP, -2 සිට +2 = මධ්‍යස්ථ, -3/-4 = DOWN, -5 හෝ අඩු = ශක්තිමත් DOWN. ඉන්ඩිකේටර් කිහිපයක් එකඟ වන විට සිග්නල් විශ්වාසදායක වේ.<br>
+  <b>Trade Setup:</b> 4h+1d සිග්නල් එක (නැත්නම් ලකුණු +3 / -3 හෝ ඊට වැඩි) ඇති විට LONG/SHORT පෙන්වයි. පේළියක් ක්ලික් කළොත් chart එකත් Entry / Stop Loss / Take Profit 1-3 සහ Fibonacci මට්ටම්ත් පෙනේ. මෙය අධ්‍යාපනික මෙවලමක් පමණි; ආයෝජන උපදෙසක් නොවේ. සිග්නල් වැරදිය හැක, Stop-loss භාවිතා කරන්න.
 </div>
 
 <script>
@@ -100,20 +101,33 @@ function crossInfo(c,lb){const a=ema(c,50),b=ema(c,200),last=c.length-1;if(b[las
   for(let i=last;i>last-lb&&i>0;i--){if(b[i-1]==null)continue;const p=a[i-1]-b[i-1],q=a[i]-b[i];
     if(p<=0&&q>0){dir="up";ago=last-i;break}if(p>=0&&q<0){dir="dn";ago=last-i;break}}
   return {dir,ago,trend:a[last]>b[last]?"up":"dn"}}
-function analyze(c){
+function analyze(K){
+  const c=K.map(x=>+x[4]),h=K.map(x=>+x[2]),l=K.map(x=>+x[3]),v=K.map(x=>+x[5]);
   const last=c.length-1,a=ema(c,50),b=ema(c,200);if(b[last]==null)return null;
   const r=rsi(c),M=macd(c);
   let cross=null;
   for(let i=last;i>last-LOOKBACK&&i>0;i--){if(b[i-1]==null)continue;const p=a[i-1]-b[i-1],q=a[i]-b[i];
     if(p<=0&&q>0){cross="up";break}if(p>=0&&q<0){cross="dn";break}}
+  // ATR (14)
+  const t=[];for(let i=1;i<=last;i++)t.push(Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1])));
+  let atr=t.slice(0,14).reduce((x,y)=>x+y,0)/14;for(let i=14;i<t.length;i++)atr=(atr*13+t[i])/14;
+  // Fibonacci (අවසන් කැන්ඩල් 100 හි Swing)
+  const N=Math.min(100,last),sh=h.slice(-N),sl=l.slice(-N),hi=Math.max(...sh),lo=Math.min(...sl),rg=hi-lo;
+  const upSwing=sl.lastIndexOf(lo)<sh.lastIndexOf(hi);
+  const fib=[.236,.382,.5,.618,.786].map(q=>({q,p:upSwing?hi-q*rg:lo+q*rg}));
+  const price=c[last],pk=[fib[2].p,fib[3].p],inPocket=price>=Math.min(...pk)&&price<=Math.max(...pk);
+  const levels=[...fib.map(f=>f.p),hi,lo,hi+.272*rg,hi+.618*rg,lo-.272*rg,lo-.618*rg];
+  // Volume
+  const va=v.slice(-21,-1).reduce((x,y)=>x+y,0)/20,vr=va?v[last]/va:1;
   // ලකුණු
   const E=(a[last]>b[last]?2:-2)+(cross==="up"?1:cross==="dn"?-1:0);
-  const rv=r[last];let R=rv>=70?-1:rv<=30?1:rv>50?1:-1;
-  const M_=(M.m[last]>M.sig[last]?1:-1);
-  const P=c[last]>a[last]?1:-1;
-  const score=E+R+M_+P;
-  const sig=score>=4?"SU":score>=2?"U":score<=-4?"SD":score<=-2?"D":"N";
-  return {e50:a[last],e200:b[last],rsi:rv,mh:M.h[last],score,sig,cross:!!cross,parts:{E,R,M:M_,P},
+  const rv=r[last],R=rv>=70?-1:rv<=30?1:rv>50?1:-1;
+  const M_=M.m[last]>M.sig[last]?1:-1,P=price>a[last]?1:-1;
+  const F=inPocket?(upSwing?1:-1):0,V=vr>=1.5?(price>+K[last][1]?1:-1):0;
+  const score=E+R+M_+P+F+V;
+  const sig=score>=5?"SU":score>=3?"U":score<=-5?"SD":score<=-3?"D":"N";
+  return {e50:a[last],e200:b[last],rsi:rv,mh:M.h[last],score,sig,cross:!!cross,parts:{E,R,M:M_,P,F,V},
+    atr,hi,lo,fib,upSwing,inPocket,vr,levels,
     chart:{c:c.slice(-120),a:a.slice(-120),b:b.slice(-120),r:r.slice(-120)}};
 }
 
@@ -130,7 +144,7 @@ async function loadSignals(){
   const tf=$("tf").value,q=[...order],alerts=[];
   const w=async()=>{while(q.length){const s=q.shift();try{
     const k=await getJSON(`${REST}/klines?symbol=${s}&interval=${tf}&limit=300`);
-    const res=analyze(k.slice(0,-1).map(x=>+x[4])); // අවසන් නොවූ කැන්ඩලය බැහැර කරයි
+    const res=analyze(k.slice(0,-1)); // අවසන් නොවූ කැන්ඩලය බැහැර කරයි
     if(res)Object.assign(state[s],res);
     const [k4,k1]=await Promise.all([getJSON(`${REST}/klines?symbol=${s}&interval=4h&limit=300`),getJSON(`${REST}/klines?symbol=${s}&interval=1d&limit=300`)]);
     const lb=+$("lb").value;
@@ -158,7 +172,32 @@ function notify(list){
 }
 $("ntf").onchange=e=>{if(e.target.checked&&"Notification"in window)Notification.requestPermission()};
 
-function chip(v){return `<span class="${v>0?"up":"dn"}">${v>0?"+":"−"}</span>`}
+function chip(v){return `<span class="${v>0?"up":v<0?"dn":"ne"}">${v>0?"+":v<0?"−":"·"}</span>`}
+function plan(d){
+  if(!d||d.atr==null||!d.levels)return null;
+  const dir=d.mtf?(d.mtf==="up"?1:-1):d.score>=3?1:d.score<=-3?-1:0;
+  if(!dir)return null;
+  const entry=d.price,risk=1.5*d.atr,sl=entry-dir*risk;if(sl<=0)return null;
+  const t=d.levels.filter(v=>dir>0?v>entry+risk:v<entry-risk).sort((a,b)=>dir>0?a-b:b-a).slice(0,3);let m=1.5;
+  while(t.length<3){const v=entry+dir*risk*m;if(!t.length||(dir>0?v>t[t.length-1]:v<t[t.length-1]))t.push(v);m+=1}
+  const lim=d.fib.map(f=>f.p).filter(q=>dir>0?(q<entry&&q>entry-2*d.atr):(q>entry&&q<entry+2*d.atr)).sort((a,b)=>dir>0?b-a:a-b)[0];
+  return {dir,entry,sl,risk,t,lim};
+}
+const tr=d=>{const p=plan(d);return p?`<span class="tag ${p.dir>0?"up":"dn"}">${p.dir>0?"LONG":"SHORT"}</span>`:"—"};
+function planHTML(d){
+  const p=plan(d),fibs=d.fib.map(f=>`${(f.q*100).toFixed(1)}% → ${fmtP(f.p)}`).join(" · ");
+  const h=`<div class="legend">ATR(14): ${fmtP(d.atr)} (${(d.atr/d.price*100).toFixed(2)}%) · Swing ඉහළ ${fmtP(d.hi)} / පහළ ${fmtP(d.lo)} · Volume ${d.vr.toFixed(1)}x · Golden Pocket: ${d.inPocket?"ඇතුළත ✔":"පිටත"}</div><div class="legend">Fibonacci (${d.upSwing?"ඉහළ swing, pullback මට්ටම්":"පහළ swing, bounce මට්ටම්"}): ${fibs}</div>`;
+  if(!p)return h+`<div class="plan">දැනට පැහැදිලි Trade Setup එකක් නැත (ලකුණු මධ්‍යස්ථයි). බලා සිටින්න.</div>`;
+  const acc=+$("acc").value||0,rk=(+$("rsk").value||0)/100,qty=acc*rk/p.risk,cl=p.dir>0?"up":"dn",
+    pc=v=>((v-p.entry)/p.entry*100).toFixed(2)+"%",rr=v=>(Math.abs(v-p.entry)/p.risk).toFixed(1),
+    row=(n,v,c,x)=>`<tr><td>${n}</td><td class="${c}">${fmtP(v)}</td><td>${x}</td></tr>`;
+  return h+`<table class="pt">`
+    +row(`${p.dir>0?"LONG":"SHORT"} · Entry`,p.entry,cl,"වෙළඳපොළ මිල (දැන්)")
+    +(p.lim?row("Pullback Entry (Limit)",p.lim,cl,"ලඟම Fibonacci මට්ටම"):"")
+    +row("Stop Loss",p.sl,"dn",`${pc(p.sl)} · 1.5×ATR`)
+    +p.t.map((v,i)=>row("Take Profit "+(i+1),v,"up",`${pc(v)} · R:R 1:${rr(v)}`)).join("")
+    +`</table><div class="plan">ගිණුම ${fmt(acc,0)} USDT හි ${(rk*100).toFixed(1)}% අවදානමට: ප්‍රමාණය ≈ ${fmt(qty,6)} ඒකක (වටිනාකම ≈ ${fmt(qty*p.entry,2)} USDT). Stop Loss = 1.5×ATR, Take Profit = ඊළඟ Fibonacci මට්ටම් (නැත්නම් R:R ගුණක). ස්වයංක්‍රීය ගණනයක් පමණි, ආයෝජන උපදෙසක් නොවේ.</div>`;
+}
 const cc=ci=>!ci?"—":ci.dir?`<span class="tag ${ci.dir==="up"?"up":"dn"}">${ci.dir==="up"?"Golden":"Death"} Cross · ${ci.ago} කැන්ඩල් කලින්</span>`:`<span class="${ci.trend==="up"?"up":"dn"}">${ci.trend==="up"?"50 > 200":"50 < 200"}</span>`;
 const mt=d=>d.mtf?`<span class="tag strong ${d.mtf==="up"?"up":"dn"}">${d.mtf==="up"?"UP ▲":"DOWN ▼"} · 4h+1d Cross</span>`:"—";
 function render(){
@@ -172,7 +211,8 @@ function render(){
     if(f==="dn")return d.sig==="D"||d.sig==="SD";
     if(f==="strong")return d.sig==="SU"||d.sig==="SD";
     if(f==="cross")return d.cross;
-    if(f==="mtf")return !!d.mtf;return true});
+    if(f==="mtf")return !!d.mtf;
+    if(f==="trade")return !!plan(d);return true});
   if(srt==="score")list.sort((a,b)=>(b.d.score??-9)-(a.d.score??-9));
   if(srt==="low")list.sort((a,b)=>(a.d.score??9)-(b.d.score??9));
   $("body").innerHTML=list.map(({s,i,d})=>{const p=d.parts;return `<tr data-s="${s}">
@@ -180,10 +220,10 @@ function render(){
     <td class="${d.chg>=0?"up":"dn"}">${d.chg>=0?"+":""}${d.chg.toFixed(2)}%</td><td>${fmtV(d.vol)}</td>
     <td class="${d.rsi>=70?"dn":d.rsi<=30?"up":""}">${d.rsi!=null?d.rsi.toFixed(1):"—"}</td>
     <td class="${d.mh>0?"up":"dn"}">${d.mh!=null?(d.mh>0?"▲":"▼"):"—"}</td>
-    <td class="chips">${p?chip(p.E)+chip(p.R)+chip(p.M)+chip(p.P):"—"}</td>
+    <td class="chips">${p?chip(p.E)+chip(p.R)+chip(p.M)+chip(p.P)+chip(p.F)+chip(p.V):"—"}</td>
     <td>${d.score!=null?(d.score>0?"+":"")+d.score:"—"}</td>
-    <td>${d.sig?`<span class="tag ${cls(d.sig)} ${d.sig.length>1?"strong":""}">${label(d)}</span>`:"—"}</td><td>${cc(d.c4)}</td><td>${cc(d.c1)}</td><td>${mt(d)}</td></tr>`}).join("")
-    ||`<tr><td colspan="13">ගැළපෙන කොයින් නැත.</td></tr>`;
+    <td>${d.sig?`<span class="tag ${cls(d.sig)} ${d.sig.length>1?"strong":""}">${label(d)}</span>`:"—"}</td><td>${cc(d.c4)}</td><td>${cc(d.c1)}</td><td>${mt(d)}</td><td>${tr(d)}</td></tr>`}).join("")
+    ||`<tr><td colspan="14">ගැළපෙන කොයින් නැත.</td></tr>`;
   $("nUp").textContent=up;$("nDn").textContent=dn;$("nSt").textContent=st;$("nCr").textContent=cr;$("nMt").textContent=mc;
 }
 
@@ -207,7 +247,7 @@ function drawChart(sym){
   g.fillStyle="#8aa1b0";g.font="11px sans-serif";g.fillText("70",W-52,Y2(70)+4);g.fillText("30",W-52,Y2(30)+4);
   g.beginPath();g.strokeStyle="#2fd3a0";g.lineWidth=1.5;let s=false;
   r.forEach((v,i)=>{if(v==null)return;s?g.lineTo(X(i),Y2(v)):g.moveTo(X(i),Y2(v));s=true});g.stroke();
-  $("chartBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("plan").innerHTML=planHTML(d);$("chartBox").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 $("body").onclick=e=>{const tr=e.target.closest("tr");if(tr&&tr.dataset.s)drawChart(tr.dataset.s)};
 $("cClose").onclick=()=>{openSym=null;$("chartBox").style.display="none"};
@@ -228,7 +268,7 @@ setInterval(()=>{for(const s in buffer){const t=buffer[s],d=state[s],old=d.price
 
 $("tf").onchange=()=>{first=true;loadSignals()};
 $("cnt").onchange=async()=>{await loadTop();loadSignals()};
-["flt","srt"].forEach(i=>$(i).onchange=render);$("q").oninput=render;$("lb").onchange=()=>{first=true;loadSignals()};$("rf").onclick=loadSignals;
+["flt","srt"].forEach(i=>$(i).onchange=render);$("q").oninput=render;$("lb").onchange=()=>{first=true;loadSignals()};$("acc").oninput=$("rsk").oninput=()=>openSym&&drawChart(openSym);$("rf").onclick=loadSignals;
 setInterval(loadSignals,60000);
 (async()=>{try{await loadTop();connect();await loadSignals()}catch(e){$("status").textContent="දෝෂය: Binance API වෙත ළඟා විය නොහැක (VPN/ජාල සීමා පරීක්ෂා කරන්න)"}})();
 </script>
