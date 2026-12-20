@@ -18,7 +18,7 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--warn)}
 label.chk{display:flex;gap:6px;align-items:center;color:var(--mut)}
 .sum{display:flex;flex-wrap:wrap;gap:16px;padding:0 16px 8px;color:var(--mut)}.sum b{color:var(--tx)}
 .wrap{overflow-x:auto;padding:0 16px 16px}
-table{width:100%;border-collapse:collapse;min-width:1750px}
+table{width:100%;border-collapse:collapse;min-width:2300px}
 th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
 th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--bg)}
@@ -48,7 +48,7 @@ canvas{width:100%;display:block}
   <select id="tf" aria-label="කාල රාමුව"><option value="15m">15 මිනිත්තු</option><option value="1h" selected>පැය 1</option><option value="4h">පැය 4</option><option value="1d">දවස 1</option></select>
   <select id="cnt" aria-label="ගණන"><option value="20">ටොප් 20</option><option value="30" selected>ටොප් 30</option><option value="50">ටොප් 50</option></select>
   <select id="flt" aria-label="පෙරහන">
-    <option value="all">සියල්ල</option><option value="mtf">4h + 1d Cross සිග්නල් පමණක්</option><option value="trade">Trade Setup ඇති ඒවා පමණක්</option><option value="up">UP (මිලදී ගැනීම)</option><option value="dn">DOWN (විකිණීම)</option>
+    <option value="all">සියල්ල</option><option value="mtf">4h + 1d Cross සිග්නල් පමණක්</option><option value="trade">Trade Setup ඇති ඒවා පමණක්</option><option value="entry">★ හොඳ Entry පමණක්</option><option value="pat">Pattern Breakout ඇති ඒවා</option><option value="up">UP (මිලදී ගැනීම)</option><option value="dn">DOWN (විකිණීම)</option>
     <option value="strong">ශක්තිමත් සිග්නල් පමණක්</option><option value="cross">අලුත් EMA Cross</option>
   </select>
   <select id="srt" aria-label="පිළිවෙල"><option value="vol">පරිමාව අනුව</option><option value="score">ලකුණු අනුව (ඉහළම)</option><option value="low">ලකුණු අනුව (පහළම)</option></select>
@@ -62,20 +62,20 @@ canvas{width:100%;display:block}
 </div>
 <div class="sum">
   <span>UP: <b id="nUp" class="up">0</b></span><span>DOWN: <b id="nDn" class="dn">0</b></span>
-  <span>ශක්තිමත්: <b id="nSt">0</b></span><span>අලුත් Cross: <b id="nCr">0</b></span><span>4h+1d සිග්නල්: <b id="nMt">0</b></span><span id="fnote" class="ne"></span>
+  <span>ශක්තිමත්: <b id="nSt">0</b></span><span>අලුත් Cross: <b id="nCr">0</b></span><span>4h+1d සිග්නල්: <b id="nMt">0</b></span><span>Pattern Breakout: <b id="nPt">0</b></span><span id="fnote" class="ne"></span>
 </div>
 <div class="wrap"><table>
-  <thead><tr><th>#</th><th>කොයින්</th><th>මිල (USDT)</th><th>24h %</th><th>පරිමාව</th><th>RSI</th><th>MACD Hist</th><th>E·R·M·P·F·V</th><th>ලකුණු</th><th>සිග්නල්</th><th>4h EMA</th><th>1d EMA</th><th>4h + 1d සිග්නල්</th><th>Trade</th><th>Market Cap</th><th>Binance වයස</th></tr></thead>
+  <thead><tr><th>#</th><th>කොයින්</th><th>මිල (USDT)</th><th>24h %</th><th>පරිමාව</th><th>RSI</th><th>MACD Hist</th><th>E·R·M·P·F·V</th><th>ලකුණු</th><th>සිග්නල්</th><th>Stoch K/D</th><th>Pattern</th><th>4h EMA</th><th>1d EMA</th><th>4h + 1d සිග්නල්</th><th>Master සිග්නල්</th><th>Trade</th><th>Market Cap</th><th>Binance වයස</th></tr></thead>
   <tbody id="body"></tbody>
 </table></div>
 <div id="chartBox">
   <h2><span id="cTitle"></span><button id="cClose">වසන්න</button></h2>
   <canvas id="cv" height="260"></canvas>
-  <canvas id="cv2" height="80"></canvas>
-  <div class="legend"><span style="color:#e6eef3">● මිල</span> &nbsp; <span style="color:#f2b84b">● EMA 50</span> &nbsp; <span style="color:#6cb6ff">● EMA 200</span> &nbsp; පහළ: RSI (රේඛා 30 / 70)</div><div id="plan"></div>
+  <canvas id="cv2" height="80"></canvas><canvas id="cv3" height="80"></canvas>
+  <div class="legend"><span style="color:#f2b84b">● EMA 50</span> &nbsp; <span style="color:#6cb6ff">● EMA 200</span> &nbsp; <span style="color:#b48cff">┅ Pattern / Wedge / Channel</span> &nbsp; <span style="color:#6cb6ff">┅ Entry</span> &nbsp; <span style="color:#ff6b5e">┅ Stop Loss</span> &nbsp; <span style="color:#2fd3a0">┅ Take Profit</span> &nbsp; පහළින්: RSI සහ Stochastic</div><div id="plan"></div>
 </div>
 <div class="note">
-  <b>කොයින් තේරීම:</b> ඉහළින් ඇති වයස සහ Market Cap පෙරහන් අනුව, පරිමාව අනුව ඉහළම USDT කොයින් 200 අතරින් ගැළපෙන ඒවා පමණක් විශ්ලේෂණය කරයි. "Binance වයස" යනු Binance හි USDT pair එක ලැයිස්තුගත වූ දා සිට ගණනයයි (කොයින් එක නිර්මාණය වූ දිනය නොවේ). Market Cap දත්ත CoinGecko වෙතින් ලැබේ.<br><b>4h + 1d සිග්නල්:</b> 4h සහ 1d යන චාර්ට් දෙකේම EMA 50 / EMA 200 එකම දිශාවට (දෙකම Golden Cross හෝ දෙකම Death Cross) තෝරාගත් කැන්ඩල් ගණන තුළ (පෙරනිමි 10) Cross වුණොත් පමණක් ප්‍රධාන සිග්නල් එක (UP/DOWN) දෙනවා, Alert එකත් එවිට පමණයි. සම්පූර්ණ වූ කැන්ඩල් පමණක් ගණන් ගනී.<br><b>ලකුණු ක්‍රමය (-8 සිට +8):</b> F = Fibonacci Golden Pocket (50%–61.8%) ඇතුළත ඉහළ swing එකක නම් +1, පහළ swing එකක නම් -1 &nbsp;|&nbsp; V = Volume සාමාන්‍යයට වඩා 1.5x වැඩි නම් කැන්ඩල් දිශාවට ±1 &nbsp;|&nbsp;
+  <b>Master සිග්නල්:</b> EMA/RSI/MACD/Fibonacci/Volume ලකුණු (-8..+8) + Pattern ලකුණු (Breakout ±2, හැදෙමින් ±1, උපරිම ±4) + Stochastic Cross (±1) + 4h+1d EMA Cross (±2) එකතුවයි. +5 හෝ ඊට වැඩි = UP, +8 හෝ ඊට වැඩි = ශක්තිමත් UP (DOWN සඳහා ප්‍රතිවිරුද්ධව). Pattern: Double Top/Bottom, Head & Shoulders (සහ Inverse), Rising/Falling Wedge, Channel, Trendline සහ Range Breakout. Entry ශ්‍රේණිය (6න්): Fibonacci මට්ටම ළඟ, Pattern Breakout, Stochastic, Volume, RSI, 4h+1d Cross යන තහවුරු කිරීම් ගණන; 4+ නම් ★ හොඳ Entry. Pattern හඳුනාගැනීම ස්වයංක්‍රීය ගණිතමය ක්‍රමයකි, ඇසෙන් බලන විශ්ලේෂණයට වඩා වැරදිය හැක.<br><b>කොයින් තේරීම:</b> ඉහළින් ඇති වයස සහ Market Cap පෙරහන් අනුව, පරිමාව අනුව ඉහළම USDT කොයින් 200 අතරින් ගැළපෙන ඒවා පමණක් විශ්ලේෂණය කරයි. "Binance වයස" යනු Binance හි USDT pair එක ලැයිස්තුගත වූ දා සිට ගණනයයි (කොයින් එක නිර්මාණය වූ දිනය නොවේ). Market Cap දත්ත CoinGecko වෙතින් ලැබේ.<br><b>4h + 1d සිග්නල්:</b> 4h සහ 1d යන චාර්ට් දෙකේම EMA 50 / EMA 200 එකම දිශාවට (දෙකම Golden Cross හෝ දෙකම Death Cross) තෝරාගත් කැන්ඩල් ගණන තුළ (පෙරනිමි 10) Cross වුණොත් පමණක් ප්‍රධාන සිග්නල් එක (UP/DOWN) දෙනවා, Alert එකත් එවිට පමණයි. සම්පූර්ණ වූ කැන්ඩල් පමණක් ගණන් ගනී.<br><b>ලකුණු ක්‍රමය (-8 සිට +8):</b> F = Fibonacci Golden Pocket (50%–61.8%) ඇතුළත ඉහළ swing එකක නම් +1, පහළ swing එකක නම් -1 &nbsp;|&nbsp; V = Volume සාමාන්‍යයට වඩා 1.5x වැඩි නම් කැන්ඩල් දිශාවට ±1 &nbsp;|&nbsp;
   E = EMA 50 vs 200 (±2, අලුත් Cross නම් අමතර ±1) &nbsp;|&nbsp; R = RSI (50 ට වැඩි +1, අඩු -1; 70+ අධික මිලදී ගැනීම -1, 30- අධික විකිණීම +1) &nbsp;|&nbsp; M = MACD (රේඛාව සිග්නල් එකට උඩ +1, යට -1; Histogram වැඩිවෙමින් තිබේ නම් අමතර +1, අඩුවෙමින් -1 නොවේ, සරලව ±1 පමණි) &nbsp;|&nbsp; P = මිල EMA 50 ට උඩ +1 / යට -1.<br>
   <b>සිග්නල්:</b> +5 හෝ ඊට වැඩි = ශක්තිමත් UP, +3/+4 = UP, -2 සිට +2 = මධ්‍යස්ථ, -3/-4 = DOWN, -5 හෝ අඩු = ශක්තිමත් DOWN. ඉන්ඩිකේටර් කිහිපයක් එකඟ වන විට සිග්නල් විශ්වාසදායක වේ.<br>
   <b>Trade Setup:</b> 4h+1d සිග්නල් එක (නැත්නම් ලකුණු +3 / -3 හෝ ඊට වැඩි) ඇති විට LONG/SHORT පෙන්වයි. පේළියක් ක්ලික් කළොත් chart එකත් Entry / Stop Loss / Take Profit 1-3 සහ Fibonacci මට්ටම්ත් පෙනේ. මෙය අධ්‍යාපනික මෙවලමක් පමණි; ආයෝජන උපදෙසක් නොවේ. සිග්නල් වැරදිය හැක, Stop-loss භාවිතා කරන්න.
@@ -103,6 +103,66 @@ function crossInfo(c,lb){const a=ema(c,50),b=ema(c,200),last=c.length-1;if(b[las
   for(let i=last;i>last-lb&&i>0;i--){if(b[i-1]==null)continue;const p=a[i-1]-b[i-1],q=a[i]-b[i];
     if(p<=0&&q>0){dir="up";ago=last-i;break}if(p>=0&&q<0){dir="dn";ago=last-i;break}}
   return {dir,ago,trend:a[last]>b[last]?"up":"dn"}}
+function stoch(h,l,c,n=14){
+  const raw=c.map((x,i)=>{if(i<n-1)return null;const hh=Math.max(...h.slice(i-n+1,i+1)),ll=Math.min(...l.slice(i-n+1,i+1));return hh===ll?50:(x-ll)/(hh-ll)*100});
+  const sma=(a,m)=>a.map((_,i)=>{if(i<m-1)return null;const w=a.slice(i-m+1,i+1);return w.some(x=>x==null)?null:w.reduce((x,y)=>x+y,0)/m});
+  const k=sma(raw,3);return {k,d:sma(k,3)}}
+function pivots(h,l,k){const P=[];for(let i=k;i<h.length-k;i++){let a=1,b=1;for(let j=i-k;j<=i+k;j++){if(h[j]>h[i])a=0;if(l[j]<l[i])b=0}if(a)P.push({i,p:h[i],t:"H"});if(b)P.push({i,p:l[i],t:"L"})}return P}
+function patterns(c,h,l,v,atr,K){
+  const last=c.length-1,price=c[last],out=[],lines=[],tg=[];
+  if(last<60)return {out,lines,tg};
+  const P=pivots(h,l,4).filter(x=>x.i>last-160),H=P.filter(x=>x.t==="H"),L=P.filter(x=>x.t==="L");
+  const ln=(a,b)=>({a,b,s:(b.p-a.p)/(b.i-a.i)}),at=(q,i)=>q.a.p+q.s*(i-q.a.i);
+  const seg=(i1,p1,i2,p2,col,lab)=>lines.push({t1:K[Math.min(i1,last)][0],p1,t2:K[Math.min(i2,last)][0],p2,col,lab});
+  const add=(name,dir,status,tgt)=>{out.push({name,dir,status});if(status==="breakout"&&tgt!=null&&isFinite(tgt)&&tgt>0)tg.push(tgt)};
+  const mx=(a,b)=>Math.max(...h.slice(a,b+1)),mn=(a,b)=>Math.min(...l.slice(a,b+1));
+  // Double Top
+  if(H.length>=2){const [a,b]=H.slice(-2),top=Math.max(a.p,b.p),neck=mn(a.i,b.i);
+    if(b.i-a.i>=8&&Math.abs(a.p-b.p)/top<.025&&top-neck>=1.5*atr&&last-b.i<=40&&mx(b.i,last)<=top*1.01){
+      seg(a.i,neck,last,neck,"#ff6b5e","Neckline");
+      if(price<neck)add("Double Top",-1,"breakout",neck-(top-neck));else if(last-b.i<=20)add("Double Top",-1,"forming")}}
+  // Double Bottom
+  if(L.length>=2){const [a,b]=L.slice(-2),bot=Math.min(a.p,b.p),neck=mx(a.i,b.i);
+    if(b.i-a.i>=8&&Math.abs(a.p-b.p)/Math.max(a.p,b.p)<.025&&neck-bot>=1.5*atr&&last-b.i<=40&&mn(b.i,last)>=bot*.99){
+      seg(a.i,neck,last,neck,"#2fd3a0","Neckline");
+      if(price>neck)add("Double Bottom",1,"breakout",neck+(neck-bot));else if(last-b.i<=20)add("Double Bottom",1,"forming")}}
+  // Head & Shoulders
+  if(H.length>=3){const [s1,hd,s2]=H.slice(-3);
+    if(hd.p>s1.p&&hd.p>s2.p&&Math.abs(s1.p-s2.p)/hd.p<.06&&hd.p-Math.max(s1.p,s2.p)>=.8*atr&&last-s2.i<=40){
+      const m1=mn(s1.i,hd.i),m2=mn(hd.i,s2.i),t1={i:l.indexOf(m1,s1.i),p:m1},t2={i:l.indexOf(m2,hd.i),p:m2};
+      if(t2.i>t1.i){const q=ln(t1,t2),nk=at(q,last),hh=at(q,hd.i);
+        seg(t1.i,t1.p,last,nk,"#ff6b5e","Neckline");seg(s1.i,s1.p,hd.i,hd.p,"#8aa1b0");seg(hd.i,hd.p,s2.i,s2.p,"#8aa1b0");
+        if(price<nk)add("Head & Shoulders",-1,"breakout",nk-(hd.p-hh));else if(last-s2.i<=20)add("Head & Shoulders",-1,"forming")}}}
+  // Inverse Head & Shoulders
+  if(L.length>=3){const [s1,hd,s2]=L.slice(-3);
+    if(hd.p<s1.p&&hd.p<s2.p&&Math.abs(s1.p-s2.p)/Math.max(s1.p,s2.p)<.06&&Math.min(s1.p,s2.p)-hd.p>=.8*atr&&last-s2.i<=40){
+      const m1=mx(s1.i,hd.i),m2=mx(hd.i,s2.i),t1={i:h.indexOf(m1,s1.i),p:m1},t2={i:h.indexOf(m2,hd.i),p:m2};
+      if(t2.i>t1.i){const q=ln(t1,t2),nk=at(q,last),hh=at(q,hd.i);
+        seg(t1.i,t1.p,last,nk,"#2fd3a0","Neckline");seg(s1.i,s1.p,hd.i,hd.p,"#8aa1b0");seg(hd.i,hd.p,s2.i,s2.p,"#8aa1b0");
+        if(price>nk)add("Inverse H&S",1,"breakout",nk+(hh-hd.p));else if(last-s2.i<=20)add("Inverse H&S",1,"forming")}}}
+  // Wedge / Channel
+  const Hh=H.filter(x=>x.i>last-80).slice(-3),Ll=L.filter(x=>x.i>last-80).slice(-3);
+  if(Hh.length>=2&&Ll.length>=2&&Hh[Hh.length-1].i-Hh[0].i>=10&&Ll[Ll.length-1].i-Ll[0].i>=10){
+    const u=ln(Hh[0],Hh[Hh.length-1]),w=ln(Ll[0],Ll[Ll.length-1]);
+    const uA=at(u,last),lA=at(w,last),wid=uA-lA,i0=Math.min(Hh[0].i,Ll[0].i),w0=at(u,i0)-at(w,i0),ratio=w0>0?wid/w0:9;
+    if(wid>0){
+      const col="#b48cff",drift=(u.s+w.s)/2*40/price,ext=()=>{seg(i0,at(u,i0),last,uA,col);seg(i0,at(w,i0),last,lA,col)};
+      if(ratio<.8&&u.s>0&&w.s>0&&w.s>u.s){ext();price<lA?add("Rising Wedge",-1,"breakout",price-w0):add("Rising Wedge",-1,"forming")}
+      else if(ratio<.8&&u.s<0&&w.s<0&&u.s<w.s){ext();price>uA?add("Falling Wedge",1,"breakout",price+w0):add("Falling Wedge",1,"forming")}
+      else if(ratio>=.8&&ratio<=1.25){ext();
+        const nm=drift>.03?"ඉහළ Channel":drift<-.03?"පහළ Channel":"Range Channel",pos=(price-lA)/wid;
+        if(price>uA)add(nm+" Breakout",1,"breakout",price+wid);else if(price<lA)add(nm+" Breakdown",-1,"breakout",price-wid);
+        else if(pos<=.2)add(nm+" (Support)",1,"forming");else if(pos>=.8)add(nm+" (Resistance)",-1,"forming")}}}
+  // Trendline breakout
+  if(H.length>=2){const [a,b]=H.slice(-2);if(b.p<a.p&&b.i-a.i>=8){const q=ln(a,b);
+    if(price>at(q,last)*1.001&&c[last-3]<=at(q,last-3)){seg(a.i,a.p,last,at(q,last),"#6cb6ff","Trendline");add("Trendline Breakout",1,"breakout")}}}
+  if(L.length>=2){const [a,b]=L.slice(-2);if(b.p>a.p&&b.i-a.i>=8){const q=ln(a,b);
+    if(price<at(q,last)*.999&&c[last-3]>=at(q,last-3)){seg(a.i,a.p,last,at(q,last),"#6cb6ff","Trendline");add("Trendline Breakdown",-1,"breakout")}}}
+  // Range (Donchian 20) breakout
+  const hh20=Math.max(...h.slice(last-20,last)),ll20=Math.min(...l.slice(last-20,last)),va=v.slice(last-20,last).reduce((x,y)=>x+y,0)/20;
+  if(price>hh20&&v[last]>=1.2*va)add("Range Breakout",1,"breakout");else if(price<ll20&&v[last]>=1.2*va)add("Range Breakdown",-1,"breakout");
+  return {out,lines,tg};
+}
 function analyze(K){
   const c=K.map(x=>+x[4]),h=K.map(x=>+x[2]),l=K.map(x=>+x[3]),v=K.map(x=>+x[5]);
   const last=c.length-1,a=ema(c,50),b=ema(c,200);if(b[last]==null)return null;
@@ -128,8 +188,12 @@ function analyze(K){
   const F=inPocket?(upSwing?1:-1):0,V=vr>=1.5?(price>+K[last][1]?1:-1):0;
   const score=E+R+M_+P+F+V;
   const sig=score>=5?"SU":score>=3?"U":score<=-5?"SD":score<=-3?"D":"N";
+  const PT=patterns(c,h,l,v,atr,K),pscore=Math.max(-4,Math.min(4,PT.out.reduce((x,q)=>x+q.dir*(q.status==="breakout"?2:1),0)));
+  const S=stoch(h,l,c);let ks=0;
+  for(let i=last;i>last-3;i--){const k0=S.k[i-1],d0=S.d[i-1],k1=S.k[i],d1=S.d[i];if(k0==null||d0==null||k1==null||d1==null)continue;
+    if(k0<=d0&&k1>d1&&Math.min(k0,k1)<35){ks=1;break}if(k0>=d0&&k1<d1&&Math.max(k0,k1)>65){ks=-1;break}}
   return {e50:a[last],e200:b[last],rsi:rv,mh:M.h[last],score,sig,cross:!!cross,parts:{E,R,M:M_,P,F,V},
-    atr,hi,lo,fib,upSwing,inPocket,vr,levels,
+    atr,hi,lo,fib,upSwing,inPocket,vr,levels,pat:PT.out,pscore,ptargets:PT.tg,lines:PT.lines,stK:S.k[last],stD:S.d[last],ks,
     chart:{c:c.slice(-120),a:a.slice(-120),b:b.slice(-120),r:r.slice(-120)}};
 }
 
@@ -180,8 +244,8 @@ async function loadSignals(){
     const c4=crossInfo(k4.slice(0,-1).map(x=>+x[4]),lb),c1=crossInfo(k1.slice(0,-1).map(x=>+x[4]),lb);
     const mtf=c4&&c1&&c4.dir&&c4.dir===c1.dir?c4.dir:null;
     Object.assign(state[s],{c4,c1,mtf});
-    const m=mtf||"-";
-    if(!first&&prevSig[s]!==undefined&&prevSig[s]!==m&&mtf)alerts.push(`${s.replace("USDT","")}: 4h+1d ${mtf==="up"?"UP ▲ Golden Cross":"DOWN ▼ Death Cross"}`);
+    const mg=msig(master(state[s])),m=(mtf||"-")+mg;
+    if(!first&&prevSig[s]!==undefined&&prevSig[s]!==m&&(mtf||mg==="SU"||mg==="SD"))alerts.push(`${s.replace("USDT","")}: ${mtf?"4h+1d "+(mtf==="up"?"UP ▲":"DOWN ▼")+" · ":""}${lab[mg]}`);
     prevSig[s]=m}catch(e){}}};
   await Promise.all([w(),w(),w(),w()]);
   first=false;$("status").textContent="සජීවී (Live)";render();
@@ -202,38 +266,56 @@ function notify(list){
 $("ntf").onchange=e=>{if(e.target.checked&&"Notification"in window)Notification.requestPermission()};
 
 function chip(v){return `<span class="${v>0?"up":v<0?"dn":"ne"}">${v>0?"+":v<0?"−":"·"}</span>`}
+const lab={SU:"ශක්තිමත් UP ▲▲",U:"UP ▲",N:"මධ්‍යස්ථ ◆",D:"DOWN ▼",SD:"ශක්තිමත් DOWN ▼▼"};
+const master=d=>(d.score||0)+(d.pscore||0)+(d.ks||0)+(d.mtf?(d.mtf==="up"?2:-2):0);
+const msig=m=>m>=8?"SU":m>=5?"U":m<=-8?"SD":m<=-5?"D":"N";
+const ms=d=>{const m=master(d),g=msig(m);return `<span class="tag ${cls(g)} ${g.length>1?"strong":""}">${lab[g]} (${m>0?"+":""}${m})</span>`};
+const sto=d=>d.stK!=null?`<span class="${d.stK>80?"dn":d.stK<20?"up":""}">${d.stK.toFixed(0)}/${d.stD.toFixed(0)}${d.ks?(d.ks>0?" ▲":" ▼"):""}</span>`:"—";
+const patCell=d=>{if(!d.pat||!d.pat.length)return "—";return d.pat.slice(0,2).map(q=>`<span class="${q.dir>0?"up":"dn"}">${q.name} ${q.dir>0?"▲":"▼"}${q.status==="breakout"?"✔":"…"}</span>`).join(" · ")+(d.pat.length>2?` +${d.pat.length-2}`:"")};
+function entryGrade(d,p){
+  const why=[];
+  if([...d.fib.map(f=>f.p),d.hi,d.lo].some(q=>Math.abs(q-d.price)<=.5*d.atr)||d.inPocket)why.push("Fibonacci මට්ටමක් ළඟ");
+  if(d.pat&&d.pat.some(q=>q.dir===p.dir&&q.status==="breakout"))why.push("Pattern Breakout");
+  if(d.ks===p.dir)why.push("Stochastic Cross");
+  if(d.parts&&d.parts.V===p.dir)why.push("Volume තහවුරුව");
+  if(d.rsi!=null&&(p.dir>0?d.rsi<70:d.rsi>30))why.push("RSI අධික නැත");
+  if(d.mtf&&((d.mtf==="up")===(p.dir>0)))why.push("4h+1d EMA Cross");
+  return {g:why.length,why};
+}
+const entryHTML=(d,p)=>{const e=entryGrade(d,p);return `<div class="plan"><b>Entry ශ්‍රේණිය: ${e.g}/6 · ${e.g>=4?"★ හොඳ Entry":e.g>=2?"සාමාන්‍යයි, Fibonacci Pullback එකක් බලා සිටීම හොඳයි":"දුර්වලයි, ඉවසන්න"}</b><br>තහවුරු වූ දේ: ${e.why.join(", ")||"නැත"}</div>`};
+const patHTML=d=>`<div class="legend">Patterns: ${d.pat&&d.pat.length?d.pat.map(q=>`${q.name} ${q.dir>0?"▲":"▼"} (${q.status==="breakout"?"Breakout ✔":"හැදෙමින්"})`).join(" · "):"නැත"} · Stochastic %K/%D: ${d.stK!=null?d.stK.toFixed(0)+"/"+d.stD.toFixed(0):"—"}${d.ks?(d.ks>0?" · Bullish Cross ▲":" · Bearish Cross ▼"):""} · Master ලකුණු: ${master(d)}</div>`;
 function plan(d){
   if(!d||d.atr==null||!d.levels)return null;
-  const dir=d.mtf?(d.mtf==="up"?1:-1):d.score>=3?1:d.score<=-3?-1:0;
+  const mm=master(d),dir=mm>=5?1:mm<=-5?-1:0;
   if(!dir)return null;
   const entry=d.price,risk=1.5*d.atr,sl=entry-dir*risk;if(sl<=0)return null;
-  const t=d.levels.filter(v=>dir>0?v>entry+risk:v<entry-risk).sort((a,b)=>dir>0?a-b:b-a).slice(0,3);let m=1.5;
+  const t=[...d.levels,...(d.ptargets||[])].filter(v=>dir>0?v>entry+risk:v<entry-risk).sort((a,b)=>dir>0?a-b:b-a).slice(0,3);let m=1.5;
   while(t.length<3){const v=entry+dir*risk*m;if(!t.length||(dir>0?v>t[t.length-1]:v<t[t.length-1]))t.push(v);m+=1}
   const lim=d.fib.map(f=>f.p).filter(q=>dir>0?(q<entry&&q>entry-2*d.atr):(q>entry&&q<entry+2*d.atr)).sort((a,b)=>dir>0?b-a:a-b)[0];
   return {dir,entry,sl,risk,t,lim};
 }
-const tr=d=>{const p=plan(d);return p?`<span class="tag ${p.dir>0?"up":"dn"}">${p.dir>0?"LONG":"SHORT"}</span>`:"—"};
+const tr=d=>{const p=plan(d);return p?`<span class="tag ${p.dir>0?"up":"dn"}">${p.dir>0?"LONG":"SHORT"}${entryGrade(d,p).g>=4?" ★":""}</span>`:"—"};
 function planHTML(d){
   const p=plan(d),fibs=d.fib.map(f=>`${(f.q*100).toFixed(1)}% → ${fmtP(f.p)}`).join(" · ");
   const h=`<div class="legend">ATR(14): ${fmtP(d.atr)} (${(d.atr/d.price*100).toFixed(2)}%) · Swing ඉහළ ${fmtP(d.hi)} / පහළ ${fmtP(d.lo)} · Volume ${d.vr.toFixed(1)}x · Golden Pocket: ${d.inPocket?"ඇතුළත ✔":"පිටත"}</div><div class="legend">Fibonacci (${d.upSwing?"ඉහළ swing, pullback මට්ටම්":"පහළ swing, bounce මට්ටම්"}): ${fibs}</div>`;
-  if(!p)return h+`<div class="plan">දැනට පැහැදිලි Trade Setup එකක් නැත (ලකුණු මධ්‍යස්ථයි). බලා සිටින්න.</div>`;
+  const h2=h+patHTML(d);if(!p)return h2+`<div class="plan">දැනට පැහැදිලි Trade Setup එකක් නැත (ලකුණු මධ්‍යස්ථයි). බලා සිටින්න.</div>`;
   const acc=+$("acc").value||0,rk=(+$("rsk").value||0)/100,qty=acc*rk/p.risk,cl=p.dir>0?"up":"dn",
     pc=v=>((v-p.entry)/p.entry*100).toFixed(2)+"%",rr=v=>(Math.abs(v-p.entry)/p.risk).toFixed(1),
     row=(n,v,c,x)=>`<tr><td>${n}</td><td class="${c}">${fmtP(v)}</td><td>${x}</td></tr>`;
-  return h+`<table class="pt">`
+  return h2+`<table class="pt">`
     +row(`${p.dir>0?"LONG":"SHORT"} · Entry`,p.entry,cl,"වෙළඳපොළ මිල (දැන්)")
     +(p.lim?row("Pullback Entry (Limit)",p.lim,cl,"ලඟම Fibonacci මට්ටම"):"")
     +row("Stop Loss",p.sl,"dn",`${pc(p.sl)} · 1.5×ATR`)
     +p.t.map((v,i)=>row("Take Profit "+(i+1),v,"up",`${pc(v)} · R:R 1:${rr(v)}`)).join("")
-    +`</table><div class="plan">ගිණුම ${fmt(acc,0)} USDT හි ${(rk*100).toFixed(1)}% අවදානමට: ප්‍රමාණය ≈ ${fmt(qty,6)} ඒකක (වටිනාකම ≈ ${fmt(qty*p.entry,2)} USDT). Stop Loss = 1.5×ATR, Take Profit = ඊළඟ Fibonacci මට්ටම් (නැත්නම් R:R ගුණක). ස්වයංක්‍රීය ගණනයක් පමණි, ආයෝජන උපදෙසක් නොවේ.</div>`;
+    +`</table>${entryHTML(d,p)}<div class="plan">ගිණුම ${fmt(acc,0)} USDT හි ${(rk*100).toFixed(1)}% අවදානමට: ප්‍රමාණය ≈ ${fmt(qty,6)} ඒකක (වටිනාකම ≈ ${fmt(qty*p.entry,2)} USDT). Stop Loss = 1.5×ATR, Take Profit = ඊළඟ Fibonacci මට්ටම් (නැත්නම් R:R ගුණක). ස්වයංක්‍රීය ගණනයක් පමණි, ආයෝජන උපදෙසක් නොවේ.</div>`;
 }
 const cc=ci=>!ci?"—":ci.dir?`<span class="tag ${ci.dir==="up"?"up":"dn"}">${ci.dir==="up"?"Golden":"Death"} Cross · ${ci.ago} කැන්ඩල් කලින්</span>`:`<span class="${ci.trend==="up"?"up":"dn"}">${ci.trend==="up"?"50 > 200":"50 < 200"}</span>`;
 const mt=d=>d.mtf?`<span class="tag strong ${d.mtf==="up"?"up":"dn"}">${d.mtf==="up"?"UP ▲":"DOWN ▼"} · 4h+1d Cross</span>`:"—";
 function render(){
   const f=$("flt").value,q=$("q").value.trim().toUpperCase(),srt=$("srt").value;
   let list=order.map((s,i)=>({s,i,d:state[s]})).filter(x=>x.d);
-  let up=0,dn=0,st=0,cr=0,mc=0;
-  list.forEach(({d})=>{if(d.sig==="U"||d.sig==="SU")up++;if(d.sig==="D"||d.sig==="SD")dn++;if(d.sig==="SU"||d.sig==="SD")st++;if(d.cross)cr++;if(d.mtf)mc++});
+  let up=0,dn=0,st=0,cr=0,mc=0,pb=0;
+  list.forEach(({d})=>{if(d.sig==="U"||d.sig==="SU")up++;if(d.sig==="D"||d.sig==="SD")dn++;if(d.sig==="SU"||d.sig==="SD")st++;if(d.cross)cr++;if(d.mtf)mc++;if(d.pat&&d.pat.some(q=>q.status==="breakout"))pb++});
   list=list.filter(({s,d})=>{
     if(q&&!s.replace("USDT","").includes(q))return false;
     if(f==="up")return d.sig==="U"||d.sig==="SU";
@@ -241,9 +323,11 @@ function render(){
     if(f==="strong")return d.sig==="SU"||d.sig==="SD";
     if(f==="cross")return d.cross;
     if(f==="mtf")return !!d.mtf;
-    if(f==="trade")return !!plan(d);return true});
-  if(srt==="score")list.sort((a,b)=>(b.d.score??-9)-(a.d.score??-9));
-  if(srt==="low")list.sort((a,b)=>(a.d.score??9)-(b.d.score??9));
+    if(f==="trade")return !!plan(d);
+    if(f==="entry"){const p=plan(d);return !!p&&entryGrade(d,p).g>=4}
+    if(f==="pat")return !!(d.pat&&d.pat.some(q=>q.status==="breakout"));return true});
+  if(srt==="score")list.sort((a,b)=>master(b.d)-master(a.d));
+  if(srt==="low")list.sort((a,b)=>master(a.d)-master(b.d));
   $("body").innerHTML=list.map(({s,i,d})=>{const p=d.parts;return `<tr data-s="${s}">
     <td>${i+1}</td><td><b>${s.replace("USDT","")}</b></td><td>${fmtP(d.price)}</td>
     <td class="${d.chg>=0?"up":"dn"}">${d.chg>=0?"+":""}${d.chg.toFixed(2)}%</td><td>${fmtV(d.vol)}</td>
@@ -251,35 +335,67 @@ function render(){
     <td class="${d.mh>0?"up":"dn"}">${d.mh!=null?(d.mh>0?"▲":"▼"):"—"}</td>
     <td class="chips">${p?chip(p.E)+chip(p.R)+chip(p.M)+chip(p.P)+chip(p.F)+chip(p.V):"—"}</td>
     <td>${d.score!=null?(d.score>0?"+":"")+d.score:"—"}</td>
-    <td>${d.sig?`<span class="tag ${cls(d.sig)} ${d.sig.length>1?"strong":""}">${label(d)}</span>`:"—"}</td><td>${cc(d.c4)}</td><td>${cc(d.c1)}</td><td>${mt(d)}</td><td>${tr(d)}</td><td>${d.cap?"$"+fmtV(d.cap):"—"}</td><td>${d.listed?((Date.now()-d.listed)/31557600000).toFixed(1)+" වසර":"—"}</td></tr>`}).join("")
-    ||`<tr><td colspan="16">ගැළපෙන කොයින් නැත.</td></tr>`;
-  $("nUp").textContent=up;$("nDn").textContent=dn;$("nSt").textContent=st;$("nCr").textContent=cr;$("nMt").textContent=mc;
+    <td>${d.sig?`<span class="tag ${cls(d.sig)} ${d.sig.length>1?"strong":""}">${label(d)}</span>`:"—"}</td><td>${sto(d)}</td><td>${patCell(d)}</td><td>${cc(d.c4)}</td><td>${cc(d.c1)}</td><td>${mt(d)}</td><td>${ms(d)}</td><td>${tr(d)}</td><td>${d.cap?"$"+fmtV(d.cap):"—"}</td><td>${d.listed?((Date.now()-d.listed)/31557600000).toFixed(1)+" වසර":"—"}</td></tr>`}).join("")
+    ||`<tr><td colspan="19">ගැළපෙන කොයින් නැත.</td></tr>`;
+  $("nUp").textContent=up;$("nDn").textContent=dn;$("nSt").textContent=st;$("nCr").textContent=cr;$("nMt").textContent=mc;$("nPt").textContent=pb;
 }
 
 // Chart
-function drawChart(sym){
-  const d=state[sym];if(!d||!d.chart)return;openSym=sym;
-  $("chartBox").style.display="block";
-  $("cTitle").textContent=`${sym.replace("USDT","")}/USDT · ${$("tf").value} · ${label(d)} · ලකුණු ${d.score}`;
-  const {c,a,b,r}=d.chart,n=c.length;
-  const cv=$("cv"),cv2=$("cv2"),W=cv.clientWidth,dpr=devicePixelRatio||1;
-  [cv,cv2].forEach(x=>{x.width=W*dpr;x.height=(x===cv?260:80)*dpr});
-  let g=cv.getContext("2d");g.scale(dpr,dpr);
-  const all=[...c,...a.filter(x=>x),...b.filter(x=>x)],mn=Math.min(...all),mx=Math.max(...all),H=260;
-  const X=i=>i/(n-1)*(W-60),Y=v=>H-8-(v-mn)/(mx-mn||1)*(H-16);
-  const line=(arr,col,w)=>{g.beginPath();g.strokeStyle=col;g.lineWidth=w;let s=false;arr.forEach((v,i)=>{if(v==null)return;s?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v));s=true});g.stroke()};
-  g.fillStyle="#8aa1b0";g.font="11px sans-serif";g.textAlign="left";
-  g.fillText(fmtP(mx),W-56,12);g.fillText(fmtP(mn),W-56,H-4);
-  line(b,"#6cb6ff",1.5);line(a,"#f2b84b",1.5);line(c,"#e6eef3",1.8);
-  g=cv2.getContext("2d");g.scale(dpr,dpr);const h2=80,Y2=v=>h2-4-v/100*(h2-8);
-  g.strokeStyle="#22394a";[30,70].forEach(l=>{g.beginPath();g.moveTo(0,Y2(l));g.lineTo(W-60,Y2(l));g.stroke()});
-  g.fillStyle="#8aa1b0";g.font="11px sans-serif";g.fillText("70",W-52,Y2(70)+4);g.fillText("30",W-52,Y2(30)+4);
-  g.beginPath();g.strokeStyle="#2fd3a0";g.lineWidth=1.5;let s=false;
-  r.forEach((v,i)=>{if(v==null)return;s?g.lineTo(X(i),Y2(v)):g.moveTo(X(i),Y2(v));s=true});g.stroke();
-  $("plan").innerHTML=planHTML(d);$("chartBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+let live=null,lws=null,raf=false;
+async function openChart(sym,scroll){
+  openSym=sym;const tf=$("tf").value;
+  try{const k=await getJSON(`${REST}/klines?symbol=${sym}&interval=${tf}&limit=300`);
+    live={sym,tf,K:k.map(x=>({t:x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5]}))}}catch(e){live=null}
+  if(lws){lws.onclose=null;lws.close()}
+  lws=new WebSocket(`wss://stream.binance.com:9443/ws/${sym.toLowerCase()}@kline_${tf}`);
+  lws.onmessage=ev=>{const x=JSON.parse(ev.data).k;if(!live||live.sym!==sym||!x)return;
+    const c={t:x.t,o:+x.o,h:+x.h,l:+x.l,c:+x.c,v:+x.v},K=live.K,n=K.length-1;
+    if(K[n]&&K[n].t===c.t)K[n]=c;else{K.push(c);if(K.length>320)K.shift()}
+    if(!raf){raf=true;requestAnimationFrame(()=>{raf=false;drawCanvases()})}};
+  drawChart(sym);
+  if(scroll)$("chartBox").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-$("body").onclick=e=>{const tr=e.target.closest("tr");if(tr&&tr.dataset.s)drawChart(tr.dataset.s)};
-$("cClose").onclick=()=>{openSym=null;$("chartBox").style.display="none"};
+function drawChart(sym){
+  const d=state[sym];if(!d)return;openSym=sym;
+  $("chartBox").style.display="block";
+  $("cTitle").textContent=`● LIVE ${sym.replace("USDT","")}/USDT · ${$("tf").value} · Master ${master(d)>0?"+":""}${master(d)} · ${lab[msig(master(d))]}`;
+  $("plan").innerHTML=d.fib?planHTML(d):"";
+  drawCanvases();
+}
+function drawCanvases(){
+  if(!live||live.sym!==openSym)return;
+  const d=state[openSym],K=live.K,n=K.length;if(n<20)return;
+  const show=Math.min(110,n),st=n-show,c=K.map(x=>x.c),h=K.map(x=>x.h),l=K.map(x=>x.l);
+  const a=ema(c,50),b=ema(c,200),r=rsi(c),sk=stoch(h,l,c);
+  const cv=$("cv"),W=cv.clientWidth,dpr=devicePixelRatio||1,PW=W-62,H=340;
+  const setup=(cvs,hh)=>{cvs.width=W*dpr;cvs.height=hh*dpr;const g=cvs.getContext("2d");g.scale(dpr,dpr);return g};
+  const g=setup(cv,H),dt=K[1].t-K[0].t,xs=PW/show,X=i=>(i-st+.5)*xs,XT=t=>X((t-K[0].t)/dt);
+  const p=d?plan(d):null;
+  const vals=[];for(let i=st;i<n;i++)vals.push(K[i].h,K[i].l);
+  if(p){vals.push(p.sl,p.t[0])}
+  const mn=Math.min(...vals),mx=Math.max(...vals),pad=(mx-mn)*.05,lo=mn-pad,hi=mx+pad,Y=v=>H-6-(v-lo)/(hi-lo)*(H-12);
+  g.font="10px sans-serif";g.lineWidth=1;
+  for(let q=0;q<=4;q++){const v=lo+(hi-lo)*q/4,y=Y(v);g.strokeStyle="#22394a";g.setLineDash([]);g.beginPath();g.moveTo(0,y);g.lineTo(PW,y);g.stroke();g.fillStyle="#8aa1b0";g.textAlign="left";g.fillText(fmtP(v),PW+4,y+3)}
+  for(let i=st;i<n;i++){const x=K[i],cx=X(i),up=x.c>=x.o;g.strokeStyle=g.fillStyle=up?"#2fd3a0":"#ff6b5e";
+    g.beginPath();g.moveTo(cx,Y(x.h));g.lineTo(cx,Y(x.l));g.stroke();
+    const y1=Y(Math.max(x.o,x.c)),y2=Y(Math.min(x.o,x.c));g.fillRect(cx-xs*.35,y1,Math.max(xs*.7,1),Math.max(y2-y1,1))}
+  const line=(arr,col)=>{g.beginPath();g.strokeStyle=col;g.lineWidth=1.4;g.setLineDash([]);let s=0;for(let i=st;i<n;i++){if(arr[i]==null)continue;const x=X(i),y=Y(arr[i]);s?g.lineTo(x,y):g.moveTo(x,y);s=1}g.stroke()};
+  line(b,"#6cb6ff");line(a,"#f2b84b");
+  if(d&&d.lines)d.lines.forEach(q=>{g.beginPath();g.strokeStyle=q.col;g.lineWidth=1.3;g.setLineDash([5,4]);g.moveTo(XT(q.t1),Y(q.p1));g.lineTo(XT(q.t2),Y(q.p2));g.stroke();
+    if(q.lab){g.fillStyle=q.col;g.textAlign="right";g.fillText(q.lab,XT(q.t2)-2,Y(q.p2)-4)}});
+  const hl=(v,col,txt)=>{if(v<lo||v>hi)return;g.beginPath();g.strokeStyle=col;g.lineWidth=1;g.setLineDash([3,3]);g.moveTo(0,Y(v));g.lineTo(PW,Y(v));g.stroke();g.fillStyle=col;g.textAlign="left";g.fillText(txt,4,Y(v)-3)};
+  if(p){hl(p.entry,"#6cb6ff","Entry");hl(p.sl,"#ff6b5e","Stop Loss");p.t.forEach((v,i)=>hl(v,"#2fd3a0","TP"+(i+1)))}
+  const lc=c[n-1],ly=Y(lc);g.setLineDash([2,3]);g.strokeStyle=K[n-1].c>=K[n-1].o?"#2fd3a0":"#ff6b5e";g.beginPath();g.moveTo(0,ly);g.lineTo(PW,ly);g.stroke();g.setLineDash([]);
+  g.fillStyle=g.strokeStyle;g.fillRect(PW,ly-8,62,16);g.fillStyle="#0e1a22";g.textAlign="left";g.font="bold 10px sans-serif";g.fillText(fmtP(lc),PW+3,ly+3);
+  const pn=(cvs,series,lv,title)=>{const gq=setup(cvs,80),Yq=v=>76-v/100*72;gq.lineWidth=1;gq.font="10px sans-serif";
+    lv.forEach(q=>{gq.strokeStyle="#22394a";gq.beginPath();gq.moveTo(0,Yq(q));gq.lineTo(PW,Yq(q));gq.stroke();gq.fillStyle="#8aa1b0";gq.fillText(q,PW+4,Yq(q)+3)});
+    gq.fillStyle="#8aa1b0";gq.fillText(title,4,11);
+    series.forEach(([arr,col])=>{gq.beginPath();gq.strokeStyle=col;gq.lineWidth=1.4;let s=0;for(let i=st;i<n;i++){if(arr[i]==null)continue;const x=X(i),y=Yq(arr[i]);s?gq.lineTo(x,y):gq.moveTo(x,y);s=1}gq.stroke()})};
+  pn($("cv2"),[[r,"#2fd3a0"]],[30,70],"RSI (14)");
+  pn($("cv3"),[[sk.k,"#f2b84b"],[sk.d,"#6cb6ff"]],[20,80],"Stochastic %K (කහ) / %D (නිල්)");
+}
+$("body").onclick=e=>{const tr=e.target.closest("tr");if(tr&&tr.dataset.s)openChart(tr.dataset.s,true)};
+$("cClose").onclick=()=>{openSym=null;live=null;if(lws){lws.onclose=null;lws.close();lws=null}$("chartBox").style.display="none"};
 addEventListener("resize",()=>openSym&&drawChart(openSym));
 
 // Live WebSocket
@@ -295,12 +411,12 @@ setInterval(()=>{for(const s in buffer){const t=buffer[s],d=state[s],old=d.price
     if(d.price!==old){c[2].classList.remove("flash-up","flash-dn");void c[2].offsetWidth;c[2].classList.add(d.price>old?"flash-up":"flash-dn")}}}
   buffer={}},1000);
 
-$("tf").onchange=()=>{first=true;loadSignals()};
+$("tf").onchange=()=>{first=true;loadSignals();if(openSym)openChart(openSym)};
 $("cnt").onchange=async()=>{await loadTop();loadSignals()};
 $("age").onchange=$("mcap").onchange=$("cnt").onchange;
 ["flt","srt"].forEach(i=>$(i).onchange=render);$("q").oninput=render;$("lb").onchange=()=>{first=true;loadSignals()};$("acc").oninput=$("rsk").oninput=()=>openSym&&drawChart(openSym);$("rf").onclick=loadSignals;
 setInterval(loadSignals,60000);
-(async()=>{try{await loadTop();connect();await loadSignals()}catch(e){$("status").textContent="දෝෂය: Binance API වෙත ළඟා විය නොහැක (VPN/ජාල සීමා පරීක්ෂා කරන්න)"}})();
+(async()=>{try{await loadTop();connect();await loadSignals();if(!openSym&&order[0])openChart(order[0])}catch(e){$("status").textContent="දෝෂය: Binance API වෙත ළඟා විය නොහැක (VPN/ජාල සීමා පරීක්ෂා කරන්න)"}})();
 </script>
 </body>
 </html>
